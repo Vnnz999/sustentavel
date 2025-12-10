@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EcoLoop | Conectando Ciclos Sustentáveis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+
+
+        /* --- VARIÁVEIS E RESET --- */
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #2c3e50;
+            --accent: #f1c40f;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --text-gray: #555;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--header-height); /* Espaço para o header fixo */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+        
+        /* --- UTILITÁRIOS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            margin-top: 5%;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: var(--header-height);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        /* Logo Uploader Styles */
+        .logo-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #logoInput { display: none; }
+
+        .logo-preview {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary); 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: 0.3s;
+            
+        }
+
+        .logo-preview:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .logo-preview img {
+            max-height: 50px; /* Altura máxima para o logo enviado */
+            width: auto;
+        }
+
+        .logo-tooltip {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            font-size: 0.7rem;
+            background: var(--secondary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .logo-wrapper:hover .logo-tooltip {
+            opacity: 1;
+            bottom: -30px;
+        }
+
+        /* Nav Links Desktop */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a.nav-item {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a.nav-item:hover {
+            color: var(--primary);
+        }
+
+        /* Hamburger Menu (Hidden on Desktop) */
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            /* Ajuste de altura para mobile */
+            min-height: calc(100vh - var(--header-height));
+            padding: 60px 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center 70%; /* Melhor posicionamento em mobile */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* --- COMO FUNCIONA (CARDS) --- */
+        .how-it-works { background: #f9f9f9; }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Cards ligeiramente menores */
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--primary);
+        }
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* --- CALCULADORA --- */
+        .impact-section { background: var(--dark); color: white; }
+        .impact-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        .impact-text { flex: 1; min-width: 300px; }
+        .impact-calculator {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255,255,255,0.1);
+            padding: 30px; /* Reduzido padding */
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .slider-container { margin: 30px 0; }
+        input[type=range] {
+            width: 100%; height: 8px; background: #ddd;
+            border-radius: 5px; outline: none; -webkit-appearance: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 25px; height: 25px;
+            background: var(--primary); border-radius: 50%; cursor: pointer;
+        }
+        .results {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px;
+        }
+        .result-box {
+            background: rgba(46, 204, 113, 0.2); padding: 15px;
+            border-radius: 10px; text-align: center;
+        }
+        .result-number {
+            font-size: 2rem; /* Reduzido um pouco */
+            font-weight: 700; color: var(--primary); display: block;
+        }
+
+        /* --- APP PREVIEW --- */
+        .app-preview { display: flex; align-items: center; gap: 50px; }
+        .app-image, .app-content { flex: 1; }
+        /* --- CORREÇÃO DA BORDA ANIMADA --- */
+
+        /* 1. O Container (a caixa em volta da imagem) */
+        .app-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px; /* Espessura da borda brilhante */
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.3);
+            /* Removemos a borda fixa 'ridge' que estava atrapalhando */
+        }
+
+        /* 2. A Imagem em si */
+        .app-image img {
+            position: relative;
+            z-index: 2; /* Fica na frente da luz */
+            border-radius: 40px;
+            background: white;
+            max-width: 100%;
+            height: auto;
+            display: block; /* Garante que a imagem se comporte bem */
+        }
+
+        /* 3. A Luz Giratória (Elemento fantasma atrás) */
+        .app-image::before {
+            content: '';
+            position: absolute;
+            z-index: 1; /* Fica atrás da imagem */
+            width: 150%;
+            height: 150%;
+            
+            /* O degradê que cria o feixe de luz */
+            background: conic-gradient(
+                from 0deg, 
+                transparent 0%, 
+                var(--primary) 20%, 
+                #ffffff 25%, 
+                var(--primary) 30%, 
+                transparent 50%
+            );
+            
+            animation: rotate-border 4s linear infinite;
+        }
+
+        /* 4. A animação de rotação (estava faltando) */
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .app-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* --- FOOTER --- */
+        /* --- RODAPÉ ENERGIZADO (FUNDO INTEIRO) --- */
+
+        footer {
+            position: relative; /* Necessário para conter o efeito */
+            background: var(--secondary); /* Cor de fundo base (azul escuro) */
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+            overflow: hidden; /* Impede que o efeito vaze para fora */
+            z-index: 1; /* Garante que o texto fique acima do efeito */
+        }
+
+        /* CAMADA 1: Ondas de Energia (Listras passando) */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%; /* Começa deslocado para permitir movimento */
+            width: 200%; /* O dobro do tamanho para o loop ser suave */
+            height: 100%;
+            z-index: -2; /* Fica bem atrás */
+            
+            /* Gradiente repetido criando listras diagonais */
+            background: repeating-linear-gradient(
+                120deg, 
+                transparent, 
+                transparent 50px, 
+                rgba(46, 204, 113, 0.05) 50px, /* Verde muito suave */
+                rgba(46, 204, 113, 0.05) 100px,
+                transparent 100px, 
+                transparent 150px,
+                rgba(102, 109, 103, 0.03) 150px, /* Branco quase invisível */
+                rgba(102, 109, 103, 0.03) 200px
+            );
+            
+            animation: energy-flow 1s linear infinite; /* Movimento lento e constante */
+        }
+
+        /* CAMADA 2: O Flash do Raio (Piscada) */
+        footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15); /* Flash branco */
+            z-index: -1; /* Atrás do texto, na frente das ondas */
+            opacity: 0;
+            pointer-events: none; /* Deixa clicar nos links mesmo com o flash */
+            
+            /* Animação que pisca aleatoriamente */
+            animation: thunder-flash 5s infinite; 
+        }
+
+        /* Animação das Ondas se movendo */
+        @keyframes energy-flow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-25%); }
+        }
+
+        /* Animação do Flash (Trovão) */
+        @keyframes thunder-flash {
+            0%, 92% { opacity: 0; }
+            93% { opacity: 0.6; }       /* Clarão forte */
+            94% { opacity: 0.2; }       /* Diminui */
+            96% { opacity: 0.4; }       /* Segundo clarão menor */
+            100% { opacity: 0; }
+        }
+        .social-icons { margin: 20px 0; }
+        .social-icons a { margin: 0 10px; font-size: 1.5rem; color: var(--light); }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0; transform: translateY(30px); transition: all 0.8s ease;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* =============================
+           RESPONSIVIDADE E MOBILE
+        ============================= */
+        @media screen and (max-width: 960px) {
+            /* Tipografia Mobile */
+            h2 { font-size: 2rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .section-subtitle { font-size: 0.95rem; margin-bottom: 2rem; }
+            section { padding: 60px 0; }
+
+            /* Layout Mobile */
+            .impact-container, .app-preview { flex-direction: column; gap: 30px; }
+            .app-preview { flex-direction: column-reverse; } /* Imagem abaixo do texto no mobile */
+            .impact-text, .impact-calculator, .app-image, .app-content { width: 100%; min-width: auto; }
+        }
+
+        @media screen and (max-width: 768px) {
+            body { overflow-x: hidden; }
+
+            /* Header Mobile */
+            .burger { display: block; z-index: 1001;}
+
+            /* Menu Deslizante Mobile */
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: var(--header-height);
+                height: calc(100vh - var(--header-height));
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                width: 70%; /* Largura do menu */
+                transform: translateX(100%); /* Escondido inicialmente */
+                transition: transform 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            
+            /* Classe ativada via JS para mostrar o menu */
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+                opacity: 0; /* Para animação dos links */
+            }
+            
+            .nav-links a.nav-item {
+                font-size: 1.2rem;
+            }
+
+             /* Animação do ícone Burger */
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            
+            /* Ajustes Gerais Mobile */
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content p { font-size: 1rem; padding: 0 10px;}
+            .btn { width: 100%; max-width: 300px; } /* Botões full width */
+            .app-buttons { flex-direction: column; }
+            .app-buttons .btn { margin: 0 0 10px 0 !important; }
+            .logo-tooltip { display: none; } /* Esconde tooltip em touch */
+        }
+    /* --- ESTILO DA BARRA DE PROGRESSO --- */
+    .progress-container {
+        position: fixed;
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255,255,255,0.1); /* Fundo transparente leve */
+        z-index: 2000; /* Garante que fique acima de tudo, inclusive do menu */
+    }
+
+    .progress-bar {
+        height: 4px;
+        background: var(--primary); /* Usa a cor verde do tema */
+        width: 0%;
+        box-shadow: 0 2px 10px var(--primary); /* Um leve brilho neon */
+        transition: width 0.1s ease-out;
+    }
+
+        @keyframes pulse-green {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+        }
+        70% {
+            transform: scale(1.05); /* Aumenta levemente */
+            box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); /* Sombra expande e some */
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+        }
+    }
+
+    /* Classe para aplicar no botão */
+    .btn-piscar {
+        animation: pulse-green 2s infinite;
+    }
+
+
+
+    /* --- EFEITO BIO-ENERGIA (VERDE) --- */
+    @keyframes embers-rise {
+        0%, 100% {
+            text-shadow: 
+                0 0 4px #fff,           /* Centro Branco */
+                0 -5px 15px #b2ff59,    /* Verde Neon */
+                0 -10px 25px #2ecc71,   /* Seu Verde Principal */
+                0 -15px 35px #2c3e50;   /* Azul escuro (fundo) */
+        }
+        50% {
+            text-shadow: 
+                0 0 6px #fff,
+                0 -5px 10px #76ff03,    /* Verde vibrante */
+                0 -10px 30px #00e676,   /* Verde elétrico */
+                0 -25px 50px #2ecc71;   /* Faísca subindo */
+        }
+    }
+
+    .texto-faisca {
+        font-weight: 500;
+        color: transparent;
+        /* Gradiente vertical do branco para o verde */
+        background: linear-gradient(to bottom, #ddd9d9 0%, #b2ff59 40%, #2ecc71 100%);
+        border-color: #1a252f;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: embers-rise 2s infinite alternate ease-in-out;
+    }
+
+        /* --- EFEITO RAIO ELÉTRICO PARA O RODAPÉ --- */
+    @keyframes electric-zap {
+        0%, 100% {
+            text-shadow: 
+                0 0 5px #0fe619, 
+                0 0 10px #2ecc71; /* Brilho base verde */
+            opacity: 1;
+            transform: skew(0deg);
+        }
+        
+        /* Momento do "Raio" (piscada rápida) */
+        48% { text-shadow: 0 0 5px #0fe619, 0 0 10px #2ecc71; transform: skew(0deg); }
+        50% { 
+            text-shadow: 
+                0 0 20px #0fe619,       /* Clarão branco */
+                -2px -2px 0px #ffeb3b, /* Pequena faísca amarela */
+                5px 0 30px #00ff00;    /* Explosão verde */
+            opacity: 0.8;
+            transform: skew(-10deg); /* O texto "entorta" levemente como um curto-circuito */
+        }
+        52% { text-shadow: 0 0 5px #0fe619, 0 0 10px #2ecc71; transform: skew(0deg); }
+        
+        /* Outro "Raio" menor */
+        70% { text-shadow: 0 0 5px #0fe619, 0 0 10px #2ecc71; }
+        72% { 
+            text-shadow: 0 0 10px #0fe619, 2px 2px 2px #0fe619; 
+            transform: translateX(2px); /* Treme para o lado */
+        }
+        74% { text-shadow: 0 0 5px #0fe619, 0 0 10px #2ecc71; transform: translateX(0); }
+    }
+
+    .raios-rodape {
+        color: #fff; /* O texto em si fica branco */
+        font-weight: 700;
+        animation: electric-zap 3s infinite; /* Repete a cada 3 segundos */
+        display: inline-block; /* Importante para a animação funcionar bem */
+    }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-wrapper">
+                    <input type="file" id="logoInput" accept="image/png, image/jpeg, image/svg+xml">
+                    <label for="logoInput" class="logo-preview raios-rodape" id="logoLabel">
+                        <i class="fas fa-leaf"></i> EcoLoop
+                    </label>
+                    <span class="logo-tooltip">Clique para alterar o logo</span>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="#como-funciona" class="nav-item">Como Funciona</a></li>
+                    <li><a href="#impacto" class="nav-item">Calcule seu Impacto</a></li>
+                    <li><a href="#app" class="nav-item"> App</a></li>
+                    <li><a href="#app" class="btn btn-primary mobile-btn-fix">Baixar Agora</a></li>
+                </ul>
+
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Transforme seu lixo<br>em vida nova.</h1>
+            <p>A primeira plataforma que conecta sua cozinha a hortas urbanas locais. Troque resíduos orgânicos por "EcoCoins".</p>
+            <a href="#impacto" class="btn btn-primary btn-piscar">Começar a Revolução</a>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <h2>Ciclo Inteligente</h2>
+            <p class="section-subtitle">O EcoLoop fecha o ciclo do desperdício usando tecnologia para conectar vizinhos.</p>
+            
+            <div class="cards-grid">
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>1. Separe</h3>
+                    <p>Separe suas cascas de frutas, legumes e borra de café. Nosso app diz exatamente o que pode ir.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>2. Localize</h3>
+                    <p>Encontre um "Receptor" (vizinho com composteira) ou Ponto Verde a menos de 1km.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>3. Transforme</h3>
+                    <p>Entregue os resíduos. O receptor ganha adubo e você ganha pontos para trocar em feiras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impacto" class="impact-section">
+        <div class="container impact-container">
+            <div class="impact-text reveal">
+                <h2 class="texto-faisca">O poder das suas cascas</h2>
+                <p>O impacto individual parece pequeno, mas somado é gigante. Use o simulador para ver quanto CO2 você deixa de emitir ao compostar em vez de aterrar.</p>
+            </div>
+            
+            <div class="impact-calculator reveal">
+                <h3 style="margin-bottom: 20px; text-align: center;">Simulador Semanal</h3>
+                
+                <div class="slider-container">
+                    <label style="display: block; margin-bottom: 10px;">Resíduo Orgânico (kg/semana):</label>
+                    <input type="range" min="1" max="20" value="5" id="wasteInput">
+                    <p style="text-align: center; font-weight: bold; font-size: 1.5rem; color: var(--primary); margin-top: 10px;"><span id="wasteValue">5</span> kg</p>
+                </div>
+
+                <div class="results">
+                    <div class="result-box">
+                        <span class="result-number" id="co2Result">0</span>
+                        <span class="result-label">kg CO2 evitado</span>
+                    </div>
+                    <div class="result-box">
+                        <span class="result-number" id="fertilizerResult">0</span>
+                        <span class="result-label">kg Adubo gerado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="app">
+        <div class="container app-preview">
+            <div class="app-image reveal">
+                <img class="img1" src="WhatsApp Image 2025-12-10 at 11.07.04.jpeg" alt="App EcoLoop">
+            </div>
+            <div class="app-content reveal">
+                <h2>Tecnologia a favor da Natureza</h2>
+                <p>Geolocalização para a rota mais curta entre o lixo e a terra. Blockchain para garantir a rastreabilidade dos seus EcoPoints.</p>
+                <ul style="margin: 20px 0; list-style: none;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Mapa de calor de resíduos</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Gamificação entre bairros</li>
+                </ul>
+                <div class="app-buttons">
+                    <a href="#" class="btn btn-primary btn-piscar"><i class="fab fa-google-play"></i> Google Play</a>
+                    <a href="#" class="btn btn-primary" style="background: var(--dark);"><i class="fab fa-apple"></i> App Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+             <div class="logo-preview" id="footerLogo" style="justify-content: center; pointer-events: none;">
+            <i class="fas fa-bolt"></i> EcoLoop </div>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/viniz.py/"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2025 EcoLoop v Inc.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. FUNCIONALIDADE DO MENU MOBILE ---
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navItems = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                // Toggle Nav
+                nav.classList.toggle('nav-active');
+                
+                // Animate Links (efeito cascata)
+                navItems.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        link.style.animation = `fadeInUp 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+                // Burger Animation
+                burger.classList.toggle('toggle');
+            });
+
+            // Fechar menu ao clicar em um link
+            navItems.forEach(link => {
+                link.addEventListener('click', () => {
+                   if(nav.classList.contains('nav-active')) {
+                       nav.classList.remove('nav-active');
+                       burger.classList.remove('toggle');
+                       navItems.forEach(link => link.style.animation = '');
+                   }
+                });
+            });
+        }
+        navSlide();
+
+
+        // --- 2. FUNCIONALIDADE DE UPLOAD DE LOGO ---
+        const logoInput = document.getElementById('logoInput');
+        const logoLabel = document.getElementById('logoLabel');
+        const footerLogo = document.getElementById('footerLogo');
+
+        logoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Cria o elemento de imagem
+                    const imgHtml = `<img src="${event.target.result}" alt="Logo Personalizado">`;
+                    
+                    // Atualiza o header e o footer com a nova imagem
+                    logoLabel.innerHTML = imgHtml;
+                    footerLogo.innerHTML = imgHtml;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+
+        // --- 3. CALCULADORA E ANIMAÇÕES DE SCROLL (Mantido da versão anterior) ---
+        const wasteInput = document.getElementById('wasteInput');
+        const wasteValue = document.getElementById('wasteValue');
+        const co2Result = document.getElementById('co2Result');
+        const fertilizerResult = document.getElementById('fertilizerResult');
+
+        function calculateImpact() {
+            const kg = wasteInput.value;
+            wasteValue.innerText = kg;
+            const co2Saved = (kg * 1.2).toFixed(1);
+            const fertilizer = (kg * 0.4).toFixed(1);
+            animateValue(co2Result, parseFloat(co2Result.innerText), parseFloat(co2Saved), 500);
+            animateValue(fertilizerResult, parseFloat(fertilizerResult.innerText), parseFloat(fertilizer), 500);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = (progress * (end - start) + start).toFixed(1);
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        wasteInput.addEventListener('input', calculateImpact);
+        calculateImpact();
+
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 100;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal();
+        // --- LÓGICA DA BARRA DE PROGRESSO + REVEAL ---
+        window.onscroll = function() {
+            updateProgressBar(); // Chama a função da barra
+            reveal();            // Mantém a função de animação dos elementos
+        };
+
+        function updateProgressBar() {
+            // Calcula a posição atual da rolagem
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            // Calcula a altura total rolável
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            // Transforma em porcentagem (0 a 100)
+            var scrolled = (winScroll / height) * 100;
+            
+            // Aplica a largura na div
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        
+    </script>
+</body>
+</html>
